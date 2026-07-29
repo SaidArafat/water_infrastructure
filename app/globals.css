@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background: #0a1120;
+  }
+}
+
+@layer utilities {
+  .ltr-num {
+    font-family: var(--font-jetbrains-mono), monospace;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+/* Leaflet-free ArcGIS map container needs an explicit height or it renders 0px tall */
+.arcgis-map-container {
+  height: 100%;
+  width: 100%;
+}
+
+/* Calcite/ArcGIS popup styling tweaks to match the dark theme */
+.esri-popup,
+.esri-popup__main-container {
+  background: #121b2e !important;
+  color: #e7edf6 !important;
+}
