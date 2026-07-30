@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Light theme is the default (matches the reference screenshot). `.dark`
+ * on <html> (toggled by ThemeProvider) switches every `bg-panel`,
+ * `text-muted`, etc. Tailwind class across the app in one place — no
+ * component needed per-theme classes. Brand/accent colors (chart colors,
+ * KPI icon colors) are intentionally NOT theme-variable — they're the
+ * same literal hex in both themes, same as the charts/map, which this
+ * reskin doesn't touch.
+ */
+:root {
+  --bg: #F3F5F9;
+  --panel: #FFFFFF;
+  --panel-hi: #F7F9FC;
+  --border: #E6E9F0;
+  --text: #16213A;
+  --muted: #6B7A99;
+  --muted2: #9AA6BD;
+  --sidebar: #0C1526;
+}
+
+.dark {
+  --bg: #0A1120;
+  --panel: #121B2E;
+  --panel-hi: #162136;
+  --border: #1E2A40;
+  --text: #E7EDF6;
+  --muted: #8A99B3;
+  --muted2: #5A6C8A;
+  --sidebar: #0C1526;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--bg);
+  }
+}
+
+@layer utilities {
+  .ltr-num {
+    font-family: var(--font-jetbrains-mono), monospace;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+/* Leaflet-free ArcGIS map container needs an explicit height or it renders 0px tall */
+.arcgis-map-container {
+  height: 100%;
+  width: 100%;
+}
+
+/* Calcite/ArcGIS popup styling — kept dark regardless of app theme, same as the map's own dark basemap */
+.esri-popup,
+.esri-popup__main-container {
+  background: #121b2e !important;
+  color: #e7edf6 !important;
+}
